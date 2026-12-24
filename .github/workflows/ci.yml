@@ -1,0 +1,24 @@
+name : CI/CD - HotelServices
+  on:
+    push:
+      branches : ["main"]
+  jobs:
+    test-and-build:
+      runs-on: ubuntu-latest
+      steps:
+        -name : récuperer le code
+        uses : actions/checkout@v7
+        -name : Installer java 17
+        uses: actions/setup-java@v5
+        with :
+          java-version: "17"
+          distribution : "temurin"
+        -name: verification et test
+        run: mvn -B checkstyle:check test
+        name: Empaqueter le projet
+        run: mvn -B package -DskipTests
+        -name : Publication de l'artifact
+        uses: actions/upload-artifact@v7
+        with :
+          name: hotelservices-v1.jar
+          path: target/*.jar
