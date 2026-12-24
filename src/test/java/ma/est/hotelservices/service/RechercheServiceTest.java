@@ -44,7 +44,7 @@ class RechercheServiceTest {
         List<Chambre> resultat = service.rechercher(
                 List.of(ch101, ch102), demandeValide, List.of(r01), dispoService);
 
-        assertEquals(3, resultat.size());
+        assertEquals(1, resultat.size());
         assertEquals("CH102", resultat.get(0).getNumero());
     }
 
